@@ -208,30 +208,68 @@
       <div class="title">नया टैग रजिस्टर करें / Activate Tag</div>
       <p class="desc">अपनी गाड़ी और संपर्क विवरण भरें। सबमिट होने के बाद डेटा <b>Owner_Directory</b> में sync होगा।</p>
 
-      <form id="registerForm">
+      <form id="registerForm" autocomplete="off">
         <div class="field">
           <label for="tagId">Tag ID *</label>
-          <input id="tagId" name="tagId" class="upper" type="text" placeholder="TAG_046" required />
+          <input
+            id="tagId"
+            name="tagId"
+            class="upper"
+            type="text"
+            placeholder="e.g. TAG_001"
+            autocomplete="off"
+            required
+          />
         </div>
 
         <div class="field">
           <label for="ownerName">Owner Name *</label>
-          <input id="ownerName" name="ownerName" type="text" placeholder="Subhash" required />
+          <input
+            id="ownerName"
+            name="ownerName"
+            type="text"
+            placeholder="Enter full name"
+            autocomplete="off"
+            required
+          />
         </div>
 
         <div class="field">
           <label for="vehicleNo">Vehicle Number *</label>
-          <input id="vehicleNo" name="vehicleNo" class="upper" type="text" placeholder="CG04AB1234" required />
+          <input
+            id="vehicleNo"
+            name="vehicleNo"
+            class="upper"
+            type="text"
+            placeholder="Enter vehicle number"
+            autocomplete="off"
+            required
+          />
         </div>
 
         <div class="field">
           <label for="mobile">Mobile Number *</label>
-          <input id="mobile" name="mobile" type="tel" inputmode="numeric" placeholder="6263892123" required />
+          <input
+            id="mobile"
+            name="mobile"
+            type="tel"
+            inputmode="numeric"
+            placeholder="10-digit mobile number"
+            autocomplete="off"
+            required
+          />
         </div>
 
         <div class="field">
           <label for="email">Email ID *</label>
-          <input id="email" name="email" type="email" placeholder="owner@example.com" required />
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="name@example.com"
+            autocomplete="off"
+            required
+          />
         </div>
 
         <button id="submitBtn" class="submit-btn" type="submit">
