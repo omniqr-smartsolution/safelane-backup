@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniQR — Activate / Register Tag</title>
+  <style>
+    :root {
+      --bg: #0b192c;
+      --card: #142842;
+      --accent: #00adb5;
+      --accent-hover: #009299;
+      --text: #ffffff;
+      --muted: #9fb0c7;
+      --border: rgba(255, 255, 255, 0.08);
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: rgba(0, 173, 181, 0.16);
+      border: 1px solid rgba(0, 173, 181, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .sub {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #5eead4;
+      background: rgba(0, 173, 181, 0.14);
+      border: 1px solid rgba(0, 173, 181, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: #dce8f5;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(11, 25, 44, 0.85);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    input.upper {
+      text-transform: uppercase;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #06131a;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .msg {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .msg.show {
+      display: block;
+    }
+
+    .msg.ok {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #bbf7d0;
+    }
+
+    .msg.err {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      color: #5eead4;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="logo">🛡️</div>
+      <div class="brand">OmniQR</div>
+      <div class="sub">Self-Registration &amp; Tag Activation</div>
+    </header>
+
+    <section class="card">
+      <span class="badge">BACKUP TEST ENV</span>
+      <div class="title">नया टैग रजिस्टर करें / Activate Tag</div>
+      <p class="desc">अपनी गाड़ी और संपर्क विवरण भरें। सबमिट होने के बाद डेटा <b>Owner_Directory</b> में sync होगा।</p>
+
+      <form id="registerForm">
+        <div class="field">
+          <label for="tagId">Tag ID *</label>
+          <input id="tagId" name="tagId" class="upper" type="text" placeholder="TAG_046" required />
+        </div>
+
+        <div class="field">
+          <label for="ownerName">Owner Name *</label>
+          <input id="ownerName" name="ownerName" type="text" placeholder="Subhash" required />
+        </div>
+
+        <div class="field">
+          <label for="vehicleNo">Vehicle Number *</label>
+          <input id="vehicleNo" name="vehicleNo" class="upper" type="text" placeholder="CG04AB1234" required />
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile Number *</label>
+          <input id="mobile" name="mobile" type="tel" inputmode="numeric" placeholder="6263892123" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email ID *</label>
+          <input id="email" name="email" type="email" placeholder="owner@example.com" required />
+        </div>
+
+        <button id="submitBtn" class="submit-btn" type="submit">
+          Activate Tag / सबमिट करें
+        </button>
+      </form>
+
+      <div id="statusBox" class="msg"></div>
+      <a id="backToAlert" class="back-link" href="index.html">← Back to Alert Page</a>
+    </section>
+  </main>
+
+  <script>
+    const REGISTER_CONFIG = {
+      endpoint: "https://script.google.com/macros/s/AKfycbziRsR2xMifUsSCAYZUdjYBMnfjdeldQTAN9xMK1KDF-hjRmmrCdSLG1OnjnpTZPURWaw/exec"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const presetTag = (params.get("tag") || params.get("t") || "").trim().toUpperCase();
+
+    const tagInput = document.getElementById("tagId");
+    const vehicleInput = document.getElementById("vehicleNo");
+    const backLink = document.getElementById("backToAlert");
+    const statusBox = document.getElementById("statusBox");
+    const submitBtn = document.getElementById("submitBtn");
+
+    if (presetTag) {
+      tagInput.value = presetTag;
+      backLink.href = `index.html?tag=${encodeURIComponent(presetTag)}`;
+    }
+
+    vehicleInput.addEventListener("input", () => {
+      vehicleInput.value = vehicleInput.value.toUpperCase();
+    });
+
+    tagInput.addEventListener("input", () => {
+      tagInput.value = tagInput.value.toUpperCase().replace(/\s+/g, "");
+    });
+
+    function showStatus(type, text) {
+      statusBox.className = `msg show ${type}`;
+      statusBox.innerHTML = text;
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const tagId = tagInput.value.trim().toUpperCase().replace(/\s+/g, "");
+      const ownerName = document.getElementById("ownerName").value.trim();
+      const vehicleNo = vehicleInput.value.trim().toUpperCase().replace(/\s+/g, " ");
+      const mobile = document.getElementById("mobile").value.replace(/\D/g, "");
+      const email = document.getElementById("email").value.trim();
+
+      if (!tagId || !ownerName || !vehicleNo || !mobile || !email) {
+        showStatus("err", "कृपया सभी ज़रूरी फ़ील्ड सही से भरें।");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+        const body = new URLSearchParams();
+        body.append("action", "register");
+        body.append("type", "registration");
+        body.append("tagId", tagId);
+        body.append("ownerName", ownerName);
+        body.append("vehicleNo", vehicleNo);
+        body.append("mobile", mobile);
+        body.append("email", email);
+        body.append("timestamp", new Date().toISOString());
+
+        await fetch(REGISTER_CONFIG.endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          body
+        });
+
+        showStatus(
+          "ok",
+          `<b>${tagId}</b> का रजिस्ट्रेशन सबमिट हो गया है। अब <b>SelfRegistraion</b> और <b>Owner_Directory</b> में sync चेक करें।`
+        );
+        backLink.href = `index.html?tag=${encodeURIComponent(tagId)}`;
+      } catch (err) {
+        showStatus("err", "सबमिट करने में नेटवर्क समस्या आई। कृपया दोबारा कोशिश करें।");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Activate Tag / सबमिट करें";
+      }
+    });
+  </script>
+</body>
+</html>
