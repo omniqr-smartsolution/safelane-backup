@@ -303,10 +303,25 @@
         .replace(/[^A-Z0-9_-]/g, "");
     }
 
+    function extractTagFromUrl() {
+      const searchParams = new URLSearchParams(window.location.search);
+      let raw =
+        searchParams.get("tag") ||
+        searchParams.get("t") ||
+        searchParams.get("id") ||
+        "";
+
+      if (!raw && window.location.hash) {
+        const hash = window.location.hash.replace(/^#/, "");
+        const hashParams = new URLSearchParams(hash.includes("=") ? hash : `tag=${hash}`);
+        raw = hashParams.get("tag") || hashParams.get("t") || hash || "";
+      }
+
+      return cleanTagValue(raw);
+    }
+
     function syncTagFromLocation() {
-      const params = new URLSearchParams(window.location.search);
-      const rawTag = params.get("tag") || params.get("t") || "";
-      const presetTag = cleanTagValue(rawTag);
+      const presetTag = extractTagFromUrl();
 
       if (presetTag) {
         tagInput.value = presetTag;
