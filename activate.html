@@ -287,6 +287,7 @@
       endpoint: "https://script.google.com/macros/s/AKfycbziRsR2xMifUsSCAYZUdjYBMnfjdeldQTAN9xMK1KDF-hjRmmrCdSLG1OnjnpTZPURWaw/exec"
     };
 
+    const form = document.getElementById("registerForm");
     const tagInput = document.getElementById("tagId");
     const vehicleInput = document.getElementById("vehicleNo");
     const backLink = document.getElementById("backToAlert");
@@ -302,7 +303,7 @@
         .replace(/[^A-Z0-9_-]/g, "");
     }
 
-    function applyTagFromUrl() {
+    function syncTagFromLocation() {
       const params = new URLSearchParams(window.location.search);
       const rawTag = params.get("tag") || params.get("t") || "";
       const presetTag = cleanTagValue(rawTag);
@@ -311,12 +312,15 @@
         tagInput.value = presetTag;
         backLink.href = `index.html?tag=${encodeURIComponent(presetTag)}`;
       } else {
+        tagInput.value = "";
         backLink.href = "index.html";
       }
     }
 
-    applyTagFromUrl();
-    window.addEventListener("DOMContentLoaded", applyTagFromUrl);
+    syncTagFromLocation();
+    window.addEventListener("DOMContentLoaded", syncTagFromLocation);
+    window.addEventListener("popstate", syncTagFromLocation);
+    window.addEventListener("hashchange", syncTagFromLocation);
 
     vehicleInput.addEventListener("input", () => {
       vehicleInput.value = vehicleInput.value.toUpperCase();
@@ -331,7 +335,7 @@
       statusBox.innerHTML = text;
     }
 
-    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const tagId = cleanTagValue(tagInput.value);
