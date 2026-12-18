@@ -250,7 +250,9 @@
     };
 
     const params = new URLSearchParams(window.location.search);
-    const presetTag = (params.get("tag") || params.get("t") || "").trim().toUpperCase();
+    const rawTag = params.get("tag") || params.get("t") || "";
+    const cleanMatch = rawTag.toUpperCase().match(/TAG[_-]?[A-Z0-9]+/);
+    const presetTag = cleanMatch ? cleanMatch[0] : "";
 
     const tagInput = document.getElementById("tagId");
     const vehicleInput = document.getElementById("vehicleNo");
