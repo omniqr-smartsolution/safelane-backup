@@ -249,28 +249,43 @@
       endpoint: "https://script.google.com/macros/s/AKfycbziRsR2xMifUsSCAYZUdjYBMnfjdeldQTAN9xMK1KDF-hjRmmrCdSLG1OnjnpTZPURWaw/exec"
     };
 
-    const params = new URLSearchParams(window.location.search);
-    const rawTag = params.get("tag") || params.get("t") || "";
-    const cleanMatch = rawTag.toUpperCase().match(/TAG[_-]?[A-Z0-9]+/);
-    const presetTag = cleanMatch ? cleanMatch[0] : "";
-
     const tagInput = document.getElementById("tagId");
     const vehicleInput = document.getElementById("vehicleNo");
     const backLink = document.getElementById("backToAlert");
     const statusBox = document.getElementById("statusBox");
     const submitBtn = document.getElementById("submitBtn");
 
-    if (presetTag) {
-      tagInput.value = presetTag;
-      backLink.href = `index.html?tag=${encodeURIComponent(presetTag)}`;
+    function cleanTagValue(val) {
+      return String(val || "")
+        .split("]")[0]
+        .split("http")[0]
+        .trim()
+        .toUpperCase()
+        .replace(/[^A-Z0-9_-]/g, "");
     }
+
+    function applyTagFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const rawTag = params.get("tag") || params.get("t") || "";
+      const presetTag = cleanTagValue(rawTag);
+
+      if (presetTag) {
+        tagInput.value = presetTag;
+        backLink.href = `index.html?tag=${encodeURIComponent(presetTag)}`;
+      } else {
+        backLink.href = "index.html";
+      }
+    }
+
+    applyTagFromUrl();
+    window.addEventListener("DOMContentLoaded", applyTagFromUrl);
 
     vehicleInput.addEventListener("input", () => {
       vehicleInput.value = vehicleInput.value.toUpperCase();
     });
 
     tagInput.addEventListener("input", () => {
-      tagInput.value = tagInput.value.toUpperCase().replace(/\s+/g, "");
+      tagInput.value = cleanTagValue(tagInput.value);
     });
 
     function showStatus(type, text) {
@@ -281,7 +296,7 @@
     document.getElementById("registerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const tagId = tagInput.value.trim().toUpperCase().replace(/\s+/g, "");
+      const tagId = cleanTagValue(tagInput.value);
       const ownerName = document.getElementById("ownerName").value.trim();
       const vehicleNo = vehicleInput.value.trim().toUpperCase().replace(/\s+/g, " ");
       const mobile = document.getElementById("mobile").value.replace(/\D/g, "");
